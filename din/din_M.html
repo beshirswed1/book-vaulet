@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>بطاقات الكتب الدينية</title>
+    <!-- Bootstrap CSS - For card and grid layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome - For icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <!-- Tailwind CSS - Needed for the navigation bar styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base body styling */
+        body {
+            background-color: #f8f9fa;
+        }
+        /* Custom styling for the book cards */
+        .card-book {
+            transition: transform 0.3s ease-in-out;
+            border-radius: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .card-book:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .card-img-top {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            height: 300px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .card-subtitle {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+        /* Style for the main heading, moved from inline style */
+        .main-heading {
+            background-color: rgba(0, 0, 0, 0.366);
+            color: white; /* Added to ensure text is visible */
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar - Uses Tailwind classes -->
+    <nav class="relative z-10 p-4 bg-gray-900 bg-opacity-70 backdrop-blur-sm shadow-md rounded-b-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Site Logo -->
+            <a href="#" class="text-3xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-amber-400"></i>
+                <span class="text-xl">قبو الكتب</span>
+            </a>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6 space-x-reverse text-lg font-medium">
+                <a href="./index.html" class="text-white hover:text-amber-400 transition duration-300">الصفحه الرئيسية</a>
+                <a href="moallifin.html" class="text-white hover:text-amber-400 transition duration-300">المؤلفون</a>
+                <a href="./dar.html" class="text-white hover:text-amber-400 transition duration-300">دور النشر</a>
+                <a href="#about" class="text-white hover:text-amber-400 transition duration-300">من نحن</a>
+                <a href="#contact-us" class="text-white hover:text-amber-400 transition duration-300">اتصل بنا</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-button" class="text-white focus:outline-none focus:text-amber-400">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-800 bg-opacity-80 rounded-xl">
+            <ul class="flex flex-col items-start p-4 space-y-2">
+                <li><a href="./index.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">الكتب</a></li>
+                <li><a href="moallifin.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">المؤلفون</a></li>
+                <li><a href="./dar.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">دور النشر</a></li>
+                <li><a href="#about" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">من نحن</a></li>
+                <li><a href="#contact-us" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <!-- Main heading, now with a dedicated class -->
+        <h2 class="text-center mb-5 main-heading">الكتب الدينية</h2>
+        <!-- Book Cards Grid -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            
+            <!-- 1 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <!-- Added onerror to handle image loading failures -->
+                    <img src="https://www.neelwafurat.com/images/lb/abookstore/covers/hard/338/338690.jpg" alt="تفسير ابن كثير" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">تفسير ابن كثير</h5>
+                        <p class="card-subtitle mb-2">إسماعيل بن عمر ابن كثير</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://m.media-amazon.com/images/I/51lOwTqNUPL._UF1000,1000_QL80_.jpg" alt="الجامع لأحكام القرآن" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">الجامع لأحكام القرآن</h5>
+                        <p class="card-subtitle mb-2">القرطبي</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO2N9XLHElsLlIAtD5qsYeH85QjhekpnIhkQ&s" alt="صحيح البخاري" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">صحيح البخاري</h5>
+                        <p class="card-subtitle mb-2">الإمام البخاري</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://waqfeya.net/_next/image?url=https%3A%2F%2Farchive.org%2Fdownload%2FFP72889%2Fcover.jpg&w=2048&q=75" alt="صحيح مسلم" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">صحيح مسلم</h5>
+                        <p class="card-subtitle mb-2">الإمام مسلم</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://www.neelwafurat.com/images/lb/abookstore/covers/hard/227/227717.jpg" alt="رياض الصالحين" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">رياض الصالحين</h5>
+                        <p class="card-subtitle mb-2">النووي</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://archive.org/services/img/ZADULMEADFiHedjiHajriLibad05IbnQajjimElDewzijjeh/full/pct:200/0/default.jpg" alt="زاد المعاد في هدي خير العباد" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">زاد المعاد في هدي خير العباد</h5>
+                        <p class="card-subtitle mb-2">ابن القيم</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqGUuVAzw12275RZPnr7Q2x_XSwes_pN8a1g&s" alt="الموطأ" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">الموطأ</h5>
+                        <p class="card-subtitle mb-2">الإمام مالك</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://www.dandisbooks.com/wp-content/uploads/2020/04/%D8%B3%D8%A7%D8%A8%D8%BA%D8%A7%D8%AA-%D9%83%D9%8A%D9%81-%D9%86%D8%AA%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D8%B4%D8%A8%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B5%D8%B1%D8%A9-scaled.jpg" alt="سابغات" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">سابغات</h5>
+                        <p class="card-subtitle mb-2">أحمد السيد</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://bookhomemaster.com/ControlPanel/Content/BookImgs/%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%A7%D8%AC-%D9%85%D9%86-%D9%85%D9%8A%D8%B1%D8%A7%D8%AB-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D8%A9-%D9%85%D8%AA%D9%86-%D9%81%D9%89-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%89-%D9%85%D9%86%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%83%D8%B1-%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D9%83%D8%AA%D8%A8.jpg" alt="المنهاج من ميراث النبوة" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">المنهاج من ميراث النبوة</h5>
+                        <p class="card-subtitle mb-2">أحمد السيد</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://www.noor-book.com/publice/covers_cache_webp/2/d/0/4/f794889ed7d04df480dd6305d194d60e.png.webp" alt="إحياء علوم الدين" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">إحياء علوم الدين</h5>
+                        <p class="card-subtitle mb-2">أبو حامد الغزالي</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://www.alalbany.org/library/uploads/covers/7920174/594349912/alalbany-aff56e9ecad5735b01b77cc9822e5091a900a8fe.jpg" alt="الفقه الإسلامي وأدلته" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">الفقه الإسلامي وأدلته</h5>
+                        <p class="card-subtitle mb-2">وهبة الزحيلي</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="col">
+                <div class="card card-book h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2AjYAj1QQx7unKgQledKKskD3Xa34US6pTQ&s" alt="فتح الباري بشرح صحيح البخاري" class="card-img-top" onerror="this.onerror=null; this.src='https://placehold.co/300x300/e9ecef/212529?text=Image+Unavailable';"/>
+                    <div class="card-body">
+                        <h5 class="card-title">فتح الباري بشرح صحيح البخاري</h5>
+                        <p class="card-subtitle mb-2">ابن حجر العسقلاني</p>
+                        <hr />
+                        <div class="d-flex justify-content-around my-3">
+                            <a href="#" class="btn btn-outline-primary" title="شراء"><i class="fas fa-shopping-cart"></i></a>
+                            <a href="#" class="btn btn-outline-success" title="استماع"><i class="fas fa-headphones"></i></a>
+                            <a href="#" class="btn btn-outline-info" title="قراءة"><i class="fas fa-book-open"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-primary w-100 mt-2">المزيد</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Script for mobile menu functionality -->
+    <script>
+        // JavaScript to toggle the mobile menu
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        }); 
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

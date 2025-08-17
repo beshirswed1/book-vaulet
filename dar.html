@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دور النشر</title>
+    <!-- خطوط عربية: Cairo و Noto Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* إعدادات الخطوط والخصائص العامة */
+        :root {
+            --primary-color: #2C7A7B;
+            --accent-color: #F6AD55;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --bg-surface: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --radius-small: 8px;
+            --radius-large: 16px;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-surface);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تحترم prefers-reduced-motion */
+        @media (prefers-reduced-motion) {
+            .transition-all {
+                transition-property: none !important;
+            }
+        }
+
+        /* تنسيق الأيقونات */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* أنماط البطاقات */
+        .card-publisher {
+            transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-publisher:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+        .card-publisher:hover .card-logo {
+            transform: scale(1.04);
+        }
+        .card-publisher.selected {
+            border-color: var(--primary-color);
+            background-color: #F0F9F9;
+        }
+
+        /* أنماط المودال */
+        .modal {
+            transition: transform 200ms ease-out, opacity 200ms ease-out;
+        }
+        .modal.hidden {
+            opacity: 0;
+            transform: scale(0.96);
+            visibility: hidden;
+        }
+
+        /* أنماط Skeleton Loader */
+        .shimmer {
+            background: #f6f7f8;
+            background-image: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%);
+            background-repeat: no-repeat;
+            background-size: 800px 100%;
+            animation: shimmer 1.2s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -800px 0; }
+            100% { background-position: 800px 0; }
+        }
+        .skeleton-loader .w-16, .skeleton-loader .h-4 {
+            border-radius: 4px;
+        }
+
+        /* أنماط خاصة بالهاتف المحمول */
+        @media (max-width: 600px) {
+            .mobile-filter-drawer {
+                transform: translateX(100%);
+                transition: transform 300ms ease-in-out;
+            }
+            .mobile-filter-drawer.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <nav class="relative z-10 p-4 bg-gray-900 bg-opacity-70 backdrop-blur-sm shadow-md rounded-b-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- شعار الموقع -->
+            <a href="#" class="text-3xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-amber-400"></i>
+                <span class="text-xl">قبو الكتب</span>
+            </a>
+            
+            <!-- أزرار التنقل الرئيسية -->
+            <div class="hidden md:flex space-x-6 space-x-reverse text-lg font-medium">
+                <a href="./index.html" class="text-white hover:text-amber-400 transition duration-300">الصفحه الرئيسية</a>
+                <a href="moallifin.html" class="text-white hover:text-amber-400 transition duration-300">المؤلفون</a>
+                <a href="./dar.html" class="text-white hover:text-amber-400 transition duration-300">دور النشر</a>
+                <a href="#about" class="text-white hover:text-amber-400 transition duration-300">من نحن</a>
+                <a href="#contact-us" class="text-white hover:text-amber-400 transition duration-300">اتصل بنا</a>
+            </div>
+
+            <!-- زر القائمة المنسدلة للجوال -->
+            <div class="md:hidden">
+                <button id="menu-button" class="text-white focus:outline-none focus:text-amber-400">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- القائمة المنسدلة (Mobile Menu) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-800 bg-opacity-80 rounded-xl">
+            <ul class="flex flex-col items-start p-4 space-y-2">
+                <li><a href="./index.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">الكتب</a></li>
+                <li><a href="moallifin.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">المؤلفون</a></li>
+                <li><a href="./dar.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">دور النشر</a></li>
+                <li><a href="#about" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">من نحن</a></li>
+                <li><a href="#contact-us" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="container mx-auto px-4 py-8 md:py-16 text-center">
+        <div class="flex items-center justify-center space-x-2 rtl:space-x-reverse mb-4">
+            <!-- أيقونة صغيرة (استبدلها بشعار لاحقاً) -->
+            <svg class="h-10 w-10 text-teal-700" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 21h20L12 2zm0 13c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-4h2v5h-2z"/></svg>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900">قبو الكتب</h1>
+        </div>
+        <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto mt-2">
+            اكتشف دور النشر المفضلة لديك، قارن بينها، وشاركها مع أصدقائك.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="mt-8 md:mt-12 max-w-3xl mx-auto relative">
+            <input id="search-input" type="text" placeholder="ابحث باسم دار أو كتاب أو مؤلف..."
+                   class="w-full py-4 px-6 text-lg rounded-full border-2 border-gray-300 focus:outline-none focus:border-teal-500 shadow-md transition-all duration-300 pr-12 text-right">
+            <svg class="absolute top-1/2 left-4 transform -translate-y-1/2 text-gray-400" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </div>
+
+        <!-- Filter Chips -->
+        <div id="filter-chips" class="mt-6 flex flex-wrap justify-center gap-2">
+            <!-- سيتم إضافة الـ chips هنا عبر JS -->
+        </div>
+    </header>
+
+    <!-- Toolbar Secondary -->
+    <div class="sticky top-0 z-40 bg-white shadow-sm py-3 mb-6">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Count & Breadcrumb -->
+            <div class="flex items-center space-x-4 rtl:space-x-reverse text-gray-600 text-sm">
+                <span id="results-count" class="font-bold"></span>
+            </div>
+            
+            <!-- Sort Selector & View Switcher -->
+            <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                <!-- زر فتح الفلاتر على الجوال -->
+                <button id="mobile-filter-toggle" class="md:hidden p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707v5.61a1 1 0 01-1.555.832l-2.404-1.202a1 1 0 01-.441-.894V12.707a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                </button>
+                
+                <!-- قائمة الفرز -->
+                <div class="relative">
+                    <select id="sort-selector" class="block w-full rounded-lg bg-gray-100 border-transparent focus:border-teal-500 focus:bg-white focus:ring-0 text-sm py-2 px-3">
+                        <option value="name">الاسم</option>
+                        <option value="latest">الأحدث</option>
+                        <option value="popular">الأكثر شهرة</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area: Results Grid & Filter Sidebar -->
+    <main class="container mx-auto px-4 flex flex-col md:flex-row gap-6">
+        <!-- Filter Sidebar (Desktop) -->
+        <aside id="desktop-filter-sidebar" class="hidden md:block w-full md:w-1/4 lg:w-1/5 p-4 bg-white rounded-xl shadow-lg h-full sticky top-28">
+            <h3 class="text-xl font-bold mb-4">الفلاتر</h3>
+            <div id="filter-checkboxes" class="space-y-4">
+                <!-- Checkboxes will be populated by JS -->
+            </div>
+        </aside>
+
+        <!-- Results Grid -->
+        <div id="results-grid" class="w-full md:w-3/4 lg:w-4/5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Publisher Cards will be populated by JS or Skeleton Loader -->
+            <!-- Skeleton Loader -->
+            <div id="skeleton-loader" class="shimmer p-4 bg-white rounded-xl shadow-lg transition-all duration-300">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-gray-300 rounded-full"></div>
+                    <div class="flex-1 space-y-2">
+                        <div class="h-4 bg-gray-300 rounded w-3/4"></div>
+                        <div class="h-4 bg-gray-300 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <div class="h-3 bg-gray-300 rounded mb-2 w-full"></div>
+                <div class="h-3 bg-gray-300 rounded mb-4 w-5/6"></div>
+                <div class="h-24 bg-gray-300 rounded"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Compare Bar -->
+    <div id="compare-bar" class="fixed bottom-0 left-0 right-0 bg-teal-700 text-white p-4 hidden">
+        <div class="container mx-auto flex items-center justify-between">
+            <span>تم اختيار <span id="compare-count">0</span> دور نشر للمقارنة.</span>
+            <button class="bg-white text-teal-700 px-4 py-2 rounded-full font-bold transition-all duration-300 hover:bg-gray-100">
+                قارن الآن
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Drawer (Mobile) -->
+    <div id="filter-drawer-backdrop" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden md:hidden"></div>
+    <div id="filter-drawer" class="mobile-filter-drawer fixed top-0 left-0 right-0 bottom-0 bg-white z-[51] p-6 flex flex-col md:hidden">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">الفلاتر</h3>
+            <button id="close-filter-drawer" class="text-gray-500 hover:text-gray-800">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="filter-drawer-content" class="space-y-4 overflow-y-auto">
+            <!-- Filter options will be cloned here from the desktop sidebar -->
+        </div>
+    </div>
+    
+    <!-- Modal for Publisher Details -->
+    <div id="details-modal-backdrop" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center hidden" role="dialog" aria-modal="true">
+        <div id="details-modal" class="bg-white rounded-3xl shadow-2xl p-6 md:p-10 w-11/12 max-w-3xl max-h-[90vh] overflow-y-auto relative transition-transform">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 transition-colors">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="modal-content">
+                <!-- Content will be injected here via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2024 مكتبة النشر العربي. جميع الحقوق محفوظة.</p>
+            <div class="flex justify-center space-x-4 rtl:space-x-reverse mt-4">
+                <a href="#" class="hover:text-white">سياسة النشر</a>
+                <a href="#" class="hover:text-white">روابط التواصل</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>        // سكريبت القائمة المنسدلة للجوال
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        }); 
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = [
+                {
+                    "id": "aseer-alkotob",
+                    "logo": "https://upload.wikimedia.org/wikipedia/ar/archive/6/6e/20231125144354%21Aseeralkotb_logo_%28wikiar%29.png",
+                    "name": "عصير الكتب",
+                    "country": "مصر",
+                    "tags": ["روايات", "أدب معاصر", "شعبية", "رقمية"],
+                    "short_blurb": "دار نشر وتوزيع مصرية تركز على الرواية والأدب المعاصر والإصدارات الشعبية.",
+                    "famous_book": {
+                        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYJ_9m3zgKNO7baW3RVmPBls3WXgwga3rniQ&s",
+                        "title": " كتب عصير الكتب"
+                    },
+                    "description": "انطلقت دار عصير الكتب كمكتبة إلكترونية ثم توسعت في أعمال النشر والمشاركة في معارض الكتب. تُعرف بتركيزها على الروايات والأدب المعاصر، وتتميز بنشاطها الرقمي وحضورها القوي على منصات التواصل الاجتماعي.",
+                    "links": [
+                        { "text": "الموقع الإلكتروني", "url": "https://www.aseeralkotb.com/?srsltid=AfmBOoq8_x3aI1LiZhPQ_4Wg_Rwl2DyUIvwlZjCm4k4dFZK_Pd4qlK9_" },
+                        { "text": "إنستجرام", "url": "https://instagram.com/aseeralkotb" }
+                    ]
+                },
+                {
+                    "id": "ibn-katheer",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsNSoa-3KVflMaScDsNNOEUbMXgX8-vweVnA&s",
+                    "name": "دار ابن كثير",
+                    "country": "سوريا",
+                    "tags": ["تراث إسلامي", "تاريخ", "تفسير", "حديث"],
+                    "short_blurb": "دار طباعة ونشر عربية متخصصة في التراث الإسلامي وكتب السِيَر والتاريخ.",
+                    "famous_book": {
+                        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIwyk209rxLAL3oiuWFIzx3zrU5A3kkQwFjA&s",
+                        "title": "أشهر كتاب لابن كثير"
+                    },
+                    "description": "تأسست دار ابن كثير في دمشق عام 1983، وهي متخصصة في نشر التراث الإسلامي، من تفسيرات وكتب حديث وسِيَر وتاريخ. من أشهر إصداراتها طبعات كتب التفسير والبداية والنهاية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://www.ibn-katheer.com/" }
+                    ]
+                },
+                {
+                    "id": "manar-alfikr",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfMMgRd81m3uWlnBEWqIr3Yp3ZBe0TAewp8A&s",
+                    "name": "منار الفكر",
+                    "country": "تركيا",
+                    "tags": ["شرعية", "منهجية", "تربوية"],
+                    "short_blurb": "دار متخصصة بالكتب الشرعية والتربوية المنهجية، تعمل من إسطنبول.",
+                    "famous_book": {
+                        "cover": "https://ahmadalsayed.net/_next/image?url=%2Fbooks%2Fcovers%2F2.png&w=3840&q=75",
+                        "title": "المنهاج من ميراث النبوة"
+                    },
+                    "description": "تُعرف دار منار الفكر بتركيزها على الكتب الشرعية والوسطية المنهجية في الفقه والتفسير والسيرة والمناهج التربوية والدعوية، وتشارك في معارض دولية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://manarfikir.com" }
+                    ]
+                },
+                {
+                    "id": "shorouk",
+                    "logo": "https://cdn.abjjad.com/pub/1e172f1c-5e33-4f2c-a4e6-362e83bfea6b.png",
+                    "name": "دار الشروق",
+                    "country": "مصر",
+                    "tags": ["روايات", "سياسة", "تاريخ", "علوم اجتماعية"],
+                    "short_blurb": "ناشر عام كبير له تواجد واسع في المعارض الدولية ويملك آلاف العناوين.",
+                    "famous_book": {
+                        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIoNtkP7oJzEXiuDJteP7eLhdX1Deccqv4V1-2QuRQA9L3BDpac7s97_FuZg4Z1BAciiY&usqp=CAU",
+                        "title": "أحد إصدارات الشروق"
+                    },
+                    "description": "تأسست دار الشروق في أواخر السبعينيات، وهي من أكبر دور النشر العربية. تنشر في مجالات متنوعة مثل الرواية، السياسة، التاريخ، والعلوم الاجتماعية، ولها قائمة عناوين ضخمة.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIoNtkP7oJzEXiuDJteP7eLhdX1Deccqv4V1-2QuRQA9L3BDpac7s97_FuZg4Z1BAciiY&usqp=CAU" }
+                    ]
+                },
+                {
+                    "id": "almaaref",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg7C-ji3iN9z9US3xf4-NF29A6ZzjW901HCsOIHsRvvHiV4BMRIUzyzWN2cQ2TKKVWTaU&usqp=CAU",
+                    "name": "دار المعارف",
+                    "country": "مصر",
+                    "tags": ["تراث", "أدب", "ترجمات"],
+                    "short_blurb": "من أقدم دور النشر العربية، تأسست عام 1890 ولها تاريخ طويل.",
+                    "famous_book": {
+                        "cover": "https://books.almaaref.org/static/uploads/a672a71c8195971b3456729002fc114e.jpg",
+                        "title": "أحد إصدارات دار المعارف"
+                    },
+                    "description": "تُعد دار المعارف من أقدم وأعرق دور النشر في العالم العربي، حيث تأسست نهاية القرن التاسع عشر. تُركز على نشر الأدب والتراث والترجمات، ولها دور كبير في الحركة الثقافية المصرية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://books.almaaref.org/" }
+                    ]
+                },
+                {
+                    "id": "daralsalam",
+                    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/47/LOGO_%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.jpg",
+                    "name": "دار السلام",
+                    "country": "مصر",
+                    "tags": ["إسلامية", "مصاحف", "تراثية"],
+                    "short_blurb": "دار نشر متخصصة في الكتب الإسلامية والمصاحف وكتب التجويد والعلوم الشرعية.",
+                    "famous_book": {
+                        "cover": "https://www.daralsalam.com/Files/Images/480/3-76.jpg",
+                        "title": "سلسلة المصاحف"
+                    },
+                    "description": "بدأت دار السلام في حلب ثم انتقلت للعمل من مصر، وتخصصت في نشر الكتب الإسلامية والمصاحف وكتب التجويد. لها سلسلة مصاحف مميزة وإصدارات تراثية وتعليمية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://daralsalam.com" }
+                    ]
+                },
+                {
+                    "id": "alqalam",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLno7g2_4sMNCrb8YHGGr6IxP8_OsM49uB4Q&s",
+                    "name": "دار القلم",
+                    "country": "لبنان",
+                    "tags": ["ثقافة", "فكر", "أدب", "تراث"],
+                    "short_blurb": "دار لبنانية عريقة متخصصة في الثقافة والفكر والأدب، لها كتالوج متنوع.",
+                    "famous_book": {
+                        "cover": "https://cdn.salla.sa/pNDl/laExY9NPqTh4oHNnmM9DP7KHtgMiblaRPAQGWQ1j.jpg",
+                        "title": "أحد كتب دار القلم"
+                    },
+                    "description": "تُعرف دار القلم بتاريخها العريق في لبنان والمنطقة، وتخصصها في نشر كتب الثقافة والفكر والأدب والإصدارات التراثية. تشارك بانتظام في الفعاليات الثقافية.",
+                    "links": [
+                        { "text": "فيسبوك", "url": "https://facebook.com/daralqalam" }
+                    ]
+                },
+                {
+                    "id": "obeikan",
+                    "logo": "https://cdn.abjjad.com/pub/5d651bef-7e9f-42f7-a69d-b84c224d6184.jpg",
+                    "name": "العبيكان للنشر",
+                    "country": "السعودية",
+                    "tags": ["أطفال", "تنمية", "ترجمة", "أدب"],
+                    "short_blurb": "مجموعة نشر وتوزيع سعودية كبرى تصدر آلاف العناوين.",
+                    "famous_book": {
+                        "cover": "https://media.zid.store/thumbs/b93bbe5e-f32e-4b4e-b6dd-69592ddbf8c7/f183ec63-d1dd-46f0-97b3-3ad7cd337a8a-thumbnail-1000x1000-70.jpg",
+                        "title": "أحد إصدارات العبيكان"
+                    },
+                    "description": "تُعد مجموعة العبيكان للنشر والتوزيع من أكبر المجموعات في السعودية، حيث تُصدر آلاف العناوين في مجالات متنوعة مثل أدب الأطفال، التنمية البشرية، والكتب المترجمة. لها حضور تجاري قوي في المنطقة.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://obeikan.com.sa" }
+                    ]
+                },
+                {
+                    "id": "tayba",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4zJIjJCfBVIgwB2HWBxMvRtgaXS3LY2wtKg&s",
+                    "name": "دار طيبة للنشر",
+                    "country": "السعودية",
+                    "tags": ["إسلامية", "تعليمية"],
+                    "short_blurb": "دار سعودية متخصصة في الكتب الإسلامية والتعليمية.",
+                    "famous_book": {
+                        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6nB7aCD7YbSaF_FqAZ6LIhoPpdGZ_VDoZ7Q&s",
+                        "title": "أحد كتب دار طيبة"
+                    },
+                    "description": "تُركز دار طيبة على الكتب الإسلامية والتعليمية، وتقدم كتالوجاً للكتب الدينية والمدرسية، وتشارك في المعارض والنشاطات المحلية.",
+                    "links": [
+                        { "text": "المتجر الإلكتروني", "url": "https://tayba-store.com" }
+                    ]
+                },
+                {
+                    "id": "dar-alfiker",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqNaBZcAOuZ74TTMpHHpyhQbssTzK4Zef3YQ&s",
+                    "name": "دار الفكر",
+                    "country": "بيروت / دمشق",
+                    "tags": ["تراث", "فكرية", "تاريخ"],
+                    "short_blurb": "اسم شائع لعدة دور نشر تختص بالتراث والبحوث والدراسات الأدبية.",
+                    "famous_book": {
+                        "cover": "https://fikr.com/cdn/shop/files/3_d59a632f-09ba-434c-882e-57a3c902c034_405x600.jpg?v=1729948555",
+                        "title": "أحد إصدارات دار الفكر"
+                    },
+                    "description": "يُطلق هذا الاسم على عدة دور نشر في بيروت ودمشق ومصر. تختص إحداها بالتراث والبحوث، والأخرى بكتب فكرية ومعرفية متنوعة تشمل التاريخ واللغة والدراسات الأدبية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://daralfiker.com" }
+                    ]
+                },
+                {
+                    "id": "nahdet-misr",
+                    "logo": "https://cdn.abjjad.com/pub/4f33368d-5d7c-4003-a437-c041caa285c9.jpg",
+                    "name": "دار النهضة المصرية",
+                    "country": "مصر",
+                    "tags": ["أدب", "تعليم", "أطفال", "ترجمة"],
+                    "short_blurb": "دار مصرية عريقة منذ عام 1938، لها تاريخ طويل في نشر الأدب والتعليم.",
+                    "famous_book": {
+                        "cover": "https://cdn.abjjad.com/pub/916db7da-0ad3-4560-b603-f4bc2fcbd6a5-192X290.jpg",
+                        "title": "أحد إصدارات دار النهضة"
+                    },
+                    "description": "تأسست دار النهضة المصرية عام 1938، ولها تاريخ طويل في نشر الكتب في مجالات الأدب، التعليم، الأطفال، والترجمة، مثل سلاسل ترجمة الأعمال العالمية الشهيرة.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://daralnahda.com" }
+                    ]
+                },
+                {
+                    "id": "dar-alzaman",
+                    "logo": "https://bookslibrary.com/files/books-library.com-12112024Xe7B1.jpg",
+                    "name": "دار الزمان",
+                    "country": "السعودية",
+                    "tags": ["إسلامية", "أدب", "علمية"],
+                    "short_blurb": "اسم لعدة دور ومتاجر إقليمية تقدم تشكيلة واسعة من الكتب.",
+                    "famous_book": {
+                        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm_bVX0St3SFKWT2EkE3SJdNdibYBJkhOnxw&s",
+                        "title": "أحد كتب دار الزمان"
+                    },
+                    "description": "يُستخدم اسم دار الزمان لسلسلة دور نشر ومتاجر إقليمية في السعودية وسوريا وغيرها. تقدم تشكيلة واسعة من الكتب الإسلامية، الأدبية والعلمية، وتعمل كتاجر وموزع إلى جانب النشر.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://daralzaman.sa" }
+                    ]
+                },
+                {
+                    "id": "alhuda",
+                    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2q58t6oz2-4jzpgc8cPucps-xKlHNaizjVw&s",
+                    "name": "دار الهدى",
+                    "country": "السعودية",
+                    "tags": ["أطفال", "تربية إسلامية", "تعليمية"],
+                    "short_blurb": "ناشر ومكتبة عربية تركز على كتب الأطفال والتربية الإسلامية.",
+                    "famous_book": {
+                        "cover": "https://ketabpedia.com/wp-content/uploads/2020/09/bkb-ha1238.jpg",
+                        "title": "أحد إصدارات دار الهدى"
+                    },
+                    "description": "تُعرف دار الهدى بتركيزها القوي على كتب الأطفال والتربية الإسلامية والمواد التعليمية، ولها وجود قوي في السعودية وتنشط في معارض المدارس والفعاليات العائلية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://daralhuda.net" }
+                    ]
+                },
+                {
+                    "id": "alyamamah",
+                    "logo": "https://ween.tn/uploads/image/44400/44398/avatar/avatar.jpg",
+                    "name": "دار اليمامة",
+                    "country": "سوريا",
+                    "tags": ["أدب", "ثقافة", "إسلامية"],
+                    "short_blurb": "دار سورية عريقة تأسست في الثمانينات، تنشر الأدب والثقافة والإصدارات الإسلامية.",
+                    "famous_book": {
+                        "cover": "https://assets.asfar.io/uploads/2024/11/20032205/aldura-alshaamia-aljamiea-330x452.jpeg",
+                        "title": "أحد كتب دار اليمامة"
+                    },
+                    "description": "تأسست دار اليمامة في سوريا خلال الثمانينيات، وتنشر في مجالات متنوعة من الأدب والثقافة والإصدارات الإسلامية. تشارك بانتظام في معارض الكتب العربية.",
+                    "links": [
+                        { "text": "الموقع الرسمي", "url": "https://www.daralyamamah.com" }
+                    ]
+                }
+            ];
+
+            const resultsGrid = document.getElementById('results-grid');
+            const searchInput = document.getElementById('search-input');
+            const resultsCount = document.getElementById('results-count');
+            const skeletonLoader = document.getElementById('skeleton-loader');
+            const detailsModal = document.getElementById('details-modal');
+            const detailsModalBackdrop = document.getElementById('details-modal-backdrop');
+            const closeModalBtn = document.getElementById('close-modal');
+            const modalContent = document.getElementById('modal-content');
+            const filterChipsContainer = document.getElementById('filter-chips');
+            const desktopFilterSidebar = document.getElementById('desktop-filter-sidebar');
+            const filterDrawer = document.getElementById('filter-drawer');
+            const filterDrawerBackdrop = document.getElementById('filter-drawer-backdrop');
+            const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
+            const closeFilterDrawerBtn = document.getElementById('close-filter-drawer');
+
+            let allTags = [...new Set(data.flatMap(p => p.tags))];
+
+            // Functions
+            const renderCards = (publishers) => {
+                resultsGrid.innerHTML = '';
+                if (publishers.length === 0) {
+                    resultsGrid.innerHTML = '<div class="col-span-full text-center text-gray-500 mt-10">ما في نتائج — جرّب كلمات أبسط أو شيل الفلاتر.</div>';
+                    resultsCount.textContent = '0 دار';
+                    return;
+                }
+
+                publishers.forEach(publisher => {
+                    const card = document.createElement('div');
+                    card.className = 'card-publisher bg-white p-4 rounded-2xl shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-xl';
+                    card.setAttribute('data-id', publisher.id);
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-16 h-16 flex-shrink-0">
+                                    <img src="${publisher.logo}" alt="شعار ${publisher.name}" class="card-logo w-full h-full rounded-full transition-transform duration-160">
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold mb-1">${publisher.name}</h3>
+                                    <span class="text-sm text-gray-500">${publisher.country}</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">${publisher.short_blurb}</p>
+                            <div class="flex flex-wrap gap-1 mb-4">
+                                ${publisher.tags.map(tag => `<span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">${tag}</span>`).join('')}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <img src="${publisher.famous_book.cover}" alt="غلاف كتاب ${publisher.famous_book.title}" class="w-10 h-16 rounded-md">
+                                <span class="text-sm font-semibold text-gray-700 line-clamp-1">${publisher.famous_book.title}</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2 mt-4">
+                            <button class="text-gray-400 hover:text-teal-500 p-2 rounded-full transition-colors duration-200" aria-label="أضف إلى المفضلة">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </button>
+                            <button class="text-gray-400 hover:text-teal-500 p-2 rounded-full transition-colors duration-200" aria-label="شارك">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.52c-.672.1-1.353.153-2.035.153a8.878 8.878 0 01-6.195-2.585L.5 10.925l2.484-2.484a8.878 8.878 0 016.195-2.585c.682 0 1.363.053 2.035.153M22.5 10.925l-2.484 2.484a8.878 8.878 0 01-6.195 2.585c-.682 0-1.363-.053-2.035-.153"/></svg>
+                            </button>
+                            <button class="more-info-btn text-teal-700 hover:bg-teal-50 p-2 px-4 rounded-full font-bold text-sm transition-colors duration-200">
+                                المزيد
+                            </button>
+                        </div>
+                    `;
+                    card.querySelector('.more-info-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openModal(publisher);
+                    });
+                    card.querySelector('[aria-label="أضف إلى المفضلة"]').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        // Favorite logic here
+                        showToast('تمت الإضافة إلى مفضلاتك ✅');
+                    });
+                    card.querySelector('[aria-label="شارك"]').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        // Share logic here
+                        showToast('تم نسخ الرابط!');
+                    });
+                    resultsGrid.appendChild(card);
+                });
+                resultsCount.textContent = `${publishers.length} دار`;
+            };
+
+            const filterAndRender = () => {
+                const query = searchInput.value.toLowerCase();
+                const checkedTags = Array.from(document.querySelectorAll('#desktop-filter-sidebar input[type="checkbox"]:checked')).map(el => el.value);
+
+                const filteredPublishers = data.filter(p => {
+                    const matchesSearch = query === '' ||
+                                        p.name.toLowerCase().includes(query) ||
+                                        p.short_blurb.toLowerCase().includes(query) ||
+                                        p.famous_book.title.toLowerCase().includes(query) ||
+                                        p.tags.some(tag => tag.includes(query));
+                    
+                    const matchesTags = checkedTags.length === 0 ||
+                                       p.tags.some(tag => checkedTags.includes(tag));
+
+                    return matchesSearch && matchesTags;
+                });
+                renderCards(filteredPublishers);
+            };
+
+            const openModal = (publisher) => {
+                modalContent.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 mb-4 md:mb-0">
+                            <img src="${publisher.logo}" alt="شعار ${publisher.name}" class="w-full h-full rounded-full">
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-3xl font-extrabold mb-2">${publisher.name}</h2>
+                            <p class="text-sm text-gray-500 mb-4">${publisher.country}</p>
+                            <p class="text-gray-700 leading-relaxed mb-6">${publisher.description}</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${publisher.tags.map(tag => `<span class="bg-gray-200 text-gray-800 text-xs px-3 py-1 rounded-full">${tag}</span>`).join('')}
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-lg">روابط</h4>
+                                ${publisher.links.map(link => `<a href="${link.url}" target="_blank" class="block text-teal-700 hover:underline">${link.text}</a>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                detailsModalBackdrop.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // منع السكرول على الصفحة الرئيسية
+                detailsModal.focus(); // تفعيل focus trap
+            };
+
+            const closeModal = () => {
+                detailsModalBackdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+            
+            const showToast = (message) => {
+                const toast = document.createElement('div');
+                toast.textContent = message;
+                toast.className = 'fixed bottom-4 right-4 bg-gray-900 text-white px-4 py-2 rounded-lg shadow-xl transition-all duration-300 opacity-0 transform translate-x-full';
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.classList.remove('opacity-0', 'translate-x-full');
+                    toast.classList.add('opacity-100', 'translate-x-0');
+                }, 10);
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-x-0');
+                    toast.classList.add('opacity-0', 'translate-x-full');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            };
+
+            // Event Listeners
+            searchInput.addEventListener('input', () => {
+                // Debounce to prevent excessive calls
+                clearTimeout(window.searchTimeout);
+                window.searchTimeout = setTimeout(filterAndRender, 300);
+            });
+            detailsModalBackdrop.addEventListener('click', (e) => {
+                if (e.target.id === 'details-modal-backdrop') {
+                    closeModal();
+                }
+            });
+            closeModalBtn.addEventListener('click', closeModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !detailsModalBackdrop.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // Mobile Filter Drawer
+            mobileFilterToggle.addEventListener('click', () => {
+                filterDrawer.classList.add('open');
+                filterDrawerBackdrop.classList.remove('hidden');
+            });
+            closeFilterDrawerBtn.addEventListener('click', () => {
+                filterDrawer.classList.remove('open');
+                filterDrawerBackdrop.classList.add('hidden');
+            });
+            filterDrawerBackdrop.addEventListener('click', () => {
+                filterDrawer.classList.remove('open');
+                filterDrawerBackdrop.classList.add('hidden');
+            });
+
+            // Initial rendering
+            const renderFilters = () => {
+                const filterHtml = allTags.map(tag => `
+                    <label class="flex items-center space-x-2 rtl:space-x-reverse cursor-pointer text-sm">
+                        <input type="checkbox" value="${tag}" class="form-checkbox text-teal-600 rounded focus:ring-teal-500">
+                        <span>${tag}</span>
+                    </label>
+                `).join('');
+                desktopFilterSidebar.querySelector('#filter-checkboxes').innerHTML = filterHtml;
+                filterDrawer.querySelector('#filter-drawer-content').innerHTML = filterHtml;
+
+                // Event listener for filter changes
+                const filterCheckboxes = document.querySelectorAll('#desktop-filter-sidebar input[type="checkbox"], #filter-drawer input[type="checkbox"]');
+                filterCheckboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', () => {
+                        filterAndRender();
+                    });
+                });
+            };
+            
+            const renderChips = () => {
+                const chipsHtml = allTags.map(tag => `
+                    <button class="bg-teal-100 text-teal-800 text-sm font-semibold px-4 py-2 rounded-full transition-colors duration-200 hover:bg-teal-200">
+                        ${tag}
+                    </button>
+                `).join('');
+                filterChipsContainer.innerHTML = chipsHtml;
+            };
+
+            renderChips();
+            renderFilters();
+            renderCards(data);
+            
+            // hide skeleton after initial render
+            skeletonLoader.style.display = 'none';
+
+        });
+    </script>
+</body>
+</html>

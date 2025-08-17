@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام عملية الشراء</title>
+    
+    <!-- تحميل خط Inter من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل Font Awesome للايقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-iecdLp3B6Y7xLzN7t5+2b+3+B4eP4r7Bf+tC9Zq2pG5nFv1V5I2wWf6x6x9s+R2C3g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* الخط الأساسي للصفحة */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* تأثيرات الأزرار والحقول عند التمرير */
+        .hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .transition-all {
+            transition-property: all;
+            transition-duration: 0.3s;
+            transition-timing-function: ease-in-out;
+        }
+        /* لتغطية الفيديو كامل الشاشة */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2; /* خلف المحتوى تماماً */
+            object-fit: cover;
+        }
+        /* لإضافة طبقة فوق الفيديو لتوضيح النص */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+<nav class="relative z-10 p-4 bg-gray-900 bg-opacity-70 backdrop-blur-sm shadow-md rounded-b-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- شعار الموقع -->
+            <a href="#" class="text-3xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-amber-400"></i>
+                <span class="text-xl">قبو الكتب</span>
+            </a>
+            
+            <!-- أزرار التنقل الرئيسية -->
+            <div class="hidden md:flex space-x-6 space-x-reverse text-lg font-medium">
+                <a href="./index.html" class="text-white hover:text-amber-400 transition duration-300">الصفحه الرئيسية</a>
+                <a href="moallifin.html" class="text-white hover:text-amber-400 transition duration-300">المؤلفون</a>
+                <a href="./dar.html" class="text-white hover:text-amber-400 transition duration-300">دور النشر</a>
+                <a href="#about" class="text-white hover:text-amber-400 transition duration-300">من نحن</a>
+                <a href="#contact-us" class="text-white hover:text-amber-400 transition duration-300">اتصل بنا</a>
+            </div>
+
+            <!-- زر القائمة المنسدلة للجوال -->
+            <div class="md:hidden">
+                <button id="menu-button" class="text-white focus:outline-none focus:text-amber-400">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- القائمة المنسدلة (Mobile Menu) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-800 bg-opacity-80 rounded-xl">
+            <ul class="flex flex-col items-start p-4 space-y-2">
+                <li><a href="./index.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">الكتب</a></li>
+                <li><a href="moallifin.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">المؤلفون</a></li>
+                <li><a href="./dar.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">دور النشر</a></li>
+                <li><a href="#about" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">من نحن</a></li>
+                <li><a href="#contact-us" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- فيديو خلفية -->
+    <video autoplay muted loop id="bg-video">
+        <source src="https://v1.pinimg.com/videos/mc/720p/de/81/3c/de813cd5121ad53773c6aab79ee84ac9.mp4" type="video/mp4">
+        متصفحك لا يدعم عرض الفيديو.
+    </video>
+    <div class="video-overlay"></div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="bg-gray-900 bg-opacity-70 backdrop-blur-sm shadow-md sticky top-0 z-50 rounded-b-xl">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- شعار الموقع -->
+            <a href="./index.html" class="text-3xl font-bold text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-amber-400"></i>
+                <span class="text-xl text-white">قبو الكتب</span>
+            </a>
+            
+            <!-- قائمة التنقل (مبسطة لصفحة الدفع) -->
+            <nav class="hidden md:flex items-center space-x-6 space-x-reverse">
+                <a href="index.html" class="text-lg font-medium text-white hover:text-amber-400 transition duration-300">
+                    <i class="fas fa-arrow-right-to-bracket ml-2"></i>العودة للتسوق
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي لصفحة إتمام الشراء -->
+    <main class="relative z-10 container mx-auto px-4 py-12 lg:py-16">
+        <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-10 lg:p-12">
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-center text-gray-900 mb-10">
+                <span class="border-b-4 border-amber-500 pb-2">إتمام الشراء</span>
+            </h1>
+            
+            <!-- تخطيط الصفحة: عمود واحد (أصبح أكثر أناقة) -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- قسم تفاصيل الاتصال -->
+                <div class="bg-gray-50 rounded-2xl shadow-inner p-6 md:p-8 hover-effect transition-all">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-4">
+                        <i class="fas fa-id-card text-amber-500 text-3xl"></i>
+                        <span>1. تفاصيل الاتصال</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6">يرجى إدخال معلوماتك الشخصية لتأكيد الطلب وإبلاغك بحالة الشحن.</p>
+                    <form>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-envelope text-amber-500"></i>
+                                البريد الإلكتروني (لتأكيد الطلب) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                        </div>
+                        <div class="mb-4">
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-phone text-amber-500"></i>
+                                رقم الهاتف
+                            </label>
+                            <input type="tel" id="phone" name="phone" placeholder="اختياري" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                        </div>
+                    </form>
+                </div>
+
+                <!-- قسم معلومات الشحن -->
+                <div class="bg-gray-50 rounded-2xl shadow-inner p-6 md:p-8 hover-effect transition-all">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-4">
+                        <i class="fas fa-truck-fast text-amber-500 text-3xl"></i>
+                        <span>2. معلومات الشحن</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6">أدخل عنوان الشحن التفصيلي ليتم إيصال طلبك بأمان.</p>
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-user-tag text-amber-500"></i>
+                                    الاسم الأول <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="first-name" name="first-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-user-tag text-amber-500"></i>
+                                    الاسم الأخير <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="last-name" name="last-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt text-amber-500"></i>
+                                العنوان <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="address" name="address" required placeholder="الشارع، رقم المبنى، الحي" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <label for="city" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-city text-amber-500"></i>
+                                    المدينة <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="city" name="city" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="state" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-building text-amber-500"></i>
+                                    المحافظة <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="state" name="state" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="zip" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-hashtag text-amber-500"></i>
+                                    الرمز البريدي <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="zip" name="zip" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                        </div>
+
+                        <!-- اختيار طريقة الشحن -->
+                        <div class="mb-4">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">طريقة الشحن</h3>
+                            <div class="flex flex-col space-y-4">
+                                <!-- خيار الشحن المجاني -->
+                                <label class="flex items-center p-4 border-2 border-transparent rounded-xl cursor-pointer has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition-all duration-300 hover-effect">
+                                    <input type="radio" name="shipping-method" value="standard" class="form-radio text-amber-500 h-5 w-5" checked>
+                                    <div class="flex-1 mr-4">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-lg font-medium text-gray-900">شحن مجاني</span>
+                                            <span class="text-base text-gray-500">من 5-7 أيام عمل</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500 mt-1">
+                                            شحن اقتصادي لجميع الطلبات.
+                                        </p>
+                                    </div>
+                                    <span class="font-bold text-gray-900">مجاني</span>
+                                </label>
+                                
+                                <!-- خيار الشحن السريع -->
+                                <label class="flex items-center p-4 border-2 border-transparent rounded-xl cursor-pointer has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition-all duration-300 hover-effect">
+                                    <input type="radio" name="shipping-method" value="express" class="form-radio text-amber-500 h-5 w-5">
+                                    <div class="flex-1 mr-4">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-lg font-medium text-gray-900">شحن سريع</span>
+                                            <span class="text-base text-gray-500">1-3 أيام عمل</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500 mt-1">
+                                            استلم طلبك بشكل أسرع.
+                                        </p>
+                                    </div>
+                                    <span class="font-bold text-gray-900">10.00$</span>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- قسم معلومات الدفع -->
+                <div class="bg-gray-50 rounded-2xl shadow-inner p-6 md:p-8 hover-effect transition-all">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-4">
+                        <i class="fas fa-credit-card text-amber-500 text-3xl"></i>
+                        <span>3. معلومات الدفع</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6">اختر طريقة الدفع المفضلة لديك لإتمام عملية الشراء بأمان.</p>
+                    <form>
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">طرق الدفع المتاحة</h3>
+                            <div class="flex flex-col space-y-4">
+                                <!-- خيار الدفع ببطاقة الائتمان -->
+                                <label class="flex items-center p-4 border-2 border-transparent rounded-xl cursor-pointer has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition-all duration-300 hover-effect" for="payment-credit-card">
+                                    <input type="radio" id="payment-credit-card" name="payment-method" value="credit-card" class="form-radio text-amber-500 h-5 w-5" checked>
+                                    <div class="flex-1 mr-4 flex items-center">
+                                        <i class="fas fa-credit-card text-2xl text-amber-500 ml-4"></i>
+                                        <span class="text-lg font-medium text-gray-900">بطاقة ائتمان / مدى</span>
+                                    </div>
+                                </label>
+
+                                <!-- خيار الدفع عبر PayPal -->
+                                <label class="flex items-center p-4 border-2 border-transparent rounded-xl cursor-pointer has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition-all duration-300 hover-effect" for="payment-paypal">
+                                    <input type="radio" id="payment-paypal" name="payment-method" value="paypal" class="form-radio text-amber-500 h-5 w-5">
+                                    <div class="flex-1 mr-4 flex items-center">
+                                        <i class="fab fa-paypal text-2xl text-amber-500 ml-4"></i>
+                                        <span class="text-lg font-medium text-gray-900">PayPal</span>
+                                    </div>
+                                </label>
+
+                                <!-- خيار الدفع عند الاستلام -->
+                                <label class="flex items-center p-4 border-2 border-transparent rounded-xl cursor-pointer has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition-all duration-300 hover-effect" for="payment-cod">
+                                    <input type="radio" id="payment-cod" name="payment-method" value="cod" class="form-radio text-amber-500 h-5 w-5">
+                                    <div class="flex-1 mr-4 flex items-center">
+                                        <i class="fas fa-handshake text-2xl text-amber-500 ml-4"></i>
+                                        <span class="text-lg font-medium text-gray-900">الدفع عند الاستلام</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- حقول بطاقة الائتمان (تظهر فقط عند اختيارها) -->
+                        <div id="credit-card-fields" class="space-y-4">
+                            <div>
+                                <label for="card-number" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-credit-card text-amber-500"></i>
+                                    رقم البطاقة <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="card-number" name="card-number" required placeholder="xxxx xxxx xxxx xxxx" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="expiration-date" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-calendar-alt text-amber-500"></i>
+                                        تاريخ الانتهاء <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="expiration-date" name="expiration-date" required placeholder="MM/YY" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                                </div>
+                                <div>
+                                    <label for="cvv" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-lock text-amber-500"></i>
+                                        رمز CVV <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="cvv" name="cvv" required placeholder="123" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- قسم ملاحظات إضافية وسياسة الإرجاع -->
+                <div class="bg-gray-50 rounded-2xl shadow-inner p-6 md:p-8 hover-effect transition-all">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-4">
+                        <i class="fas fa-sticky-note text-amber-500 text-3xl"></i>
+                        <span>4. ملاحظات إضافية</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6">هل لديك أي طلبات خاصة؟ اكتبها هنا.</p>
+                    <div class="mb-6">
+                        <label for="order-notes" class="block text-sm font-medium text-gray-700 mb-2">
+                            اكتب ملاحظاتك:
+                        </label>
+                        <textarea id="order-notes" name="order-notes" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" placeholder="مثال: يرجى الاتصال بي قبل التوصيل..."></textarea>
+                    </div>
+
+                    <!-- سياسة الإرجاع والشروط -->
+                    <div class="flex items-start">
+                        <input type="checkbox" id="terms" name="terms" required class="mt-1 form-checkbox h-5 w-5 text-amber-500 rounded">
+                        <label for="terms" class="mr-4 text-sm text-gray-700">
+                            أوافق على <a href="#" class="text-amber-500 hover:underline font-medium">الشروط والأحكام</a> و<a href="#" class="text-amber-500 hover:underline font-medium">سياسة الخصوصية</a>.
+                        </label>
+                    </div>
+                </div>
+
+                <!-- زر تأكيد الطلب -->
+                <div class="text-center mt-8">
+                    <button type="submit" class="w-full md:w-auto bg-amber-500 text-gray-900 font-bold py-4 px-12 rounded-full shadow-lg hover:bg-amber-400 transition-transform duration-300 transform hover:scale-105 text-xl">
+                        تأكيد الطلب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- القائمة السفلية (Footer) -->
+    <footer class="relative z-10 bg-gray-900 text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>&copy; 2025 قبو الكتب. جميع الحقوق محفوظة.</p>
+            <div class="mt-4 flex justify-center space-x-6 space-x-reverse">
+                <a href="#" class="hover:text-amber-400 transition-colors duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <a href="#" class="hover:text-amber-400 transition-colors duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <a href="#" class="hover:text-amber-400 transition-colors duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- سكريبت لإظهار وإخفاء حقول بطاقة الائتمان -->
+    <script>   // سكريبت القائمة المنسدلة للجوال
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const paymentMethods = document.querySelectorAll('input[name="payment-method"]');
+            const creditCardFields = document.getElementById('credit-card-fields');
+
+            function toggleCreditCardFields() {
+                const selectedMethod = document.querySelector('input[name="payment-method"]:checked').value;
+                if (selectedMethod === 'credit-card') {
+                    creditCardFields.style.display = 'block';
+                } else {
+                    creditCardFields.style.display = 'none';
+                }
+            }
+
+            // إخفاء الحقول عند تحميل الصفحة إذا لم تكن بطاقة الائتمان هي الخيار المبدئي
+            toggleCreditCardFields();
+
+            // الاستماع لتغيير خيارات الدفع
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', toggleCreditCardFields);
+            });
+        });
+    </script>
+</body>
+</html>

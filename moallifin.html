@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة المؤلفين</title>
+    <!-- خطوط عربية جميلة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f4f8; /* لون خلفية خفيف */
+            direction: rtl;
+            text-align: right;
+        }
+        .container-box {
+            background-color: #fff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .button-hover:hover {
+            background-color: #4c51bf; /* لون أزرق غامق عند التحويم */
+            transform: scale(1.05); /* تكبير بسيط للزر */
+        }
+        /* تصميم النافذة المنبثقة */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+<nav class="relative z-10 p-4 bg-gray-900 bg-opacity-70 backdrop-blur-sm shadow-md rounded-b-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- شعار الموقع -->
+            <a href="#" class="text-3xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-amber-400"></i>
+                <span class="text-xl">قبو الكتب</span>
+            </a>
+            
+            <!-- أزرار التنقل الرئيسية -->
+            <div class="hidden md:flex space-x-6 space-x-reverse text-lg font-medium">
+                <a href="./index.html" class="text-white hover:text-amber-400 transition duration-300">الصفحه الرئيسية</a>
+                <a href="moallifin.html" class="text-white hover:text-amber-400 transition duration-300">المؤلفون</a>
+                <a href="./dar.html" class="text-white hover:text-amber-400 transition duration-300">دور النشر</a>
+                <a href="#about" class="text-white hover:text-amber-400 transition duration-300">من نحن</a>
+                <a href="#contact-us" class="text-white hover:text-amber-400 transition duration-300">اتصل بنا</a>
+            </div>
+
+            <!-- زر القائمة المنسدلة للجوال -->
+            <div class="md:hidden">
+                <button id="menu-button" class="text-white focus:outline-none focus:text-amber-400">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- القائمة المنسدلة (Mobile Menu) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-800 bg-opacity-80 rounded-xl">
+            <ul class="flex flex-col items-start p-4 space-y-2">
+                <li><a href="./index.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">الكتب</a></li>
+                <li><a href="moallifin.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">المؤلفون</a></li>
+                <li><a href="./dar.html" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">دور النشر</a></li>
+                <li><a href="#about" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">من نحن</a></li>
+                <li><a href="#contact-us" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition duration-300">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- العنوان -->
+    <h1 class="text-4xl md:text-5xl font-bold text-center text-indigo-800 mb-8 mt-4 tracking-wider">
+        <span class="p-2 border-b-4 border-indigo-500">
+            المؤلفون والكتّاب
+        </span>
+    </h1>
+
+    <div class="container mx-auto p-4 rounded-xl container-box">
+        <!-- الجدول -->
+        <div class="overflow-x-auto">
+            <table class="min-w-full leading-normal table-auto">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                        <th class="py-3 px-6 text-right">الاسم</th>
+                        <th class="py-3 px-6 text-right">نوع الكتب</th>
+                        <th class="py-3 px-6 text-right">الحالة</th>
+                        <th class="py-3 px-6 text-right">تعريف مختصر</th>
+                        <th class="py-3 px-6 text-center">أكثر</th>
+                    </tr>
+                </thead>
+                <tbody id="authors-table-body" class="text-gray-600 text-sm font-light">
+                    <!-- سيتم إضافة الصفوف هنا بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة للمزيد من التفاصيل -->
+    <div id="more-details-modal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center">
+        <div class="modal-content bg-white p-8 rounded-xl shadow-2xl text-center">
+            <h2 id="modal-author-name" class="text-3xl font-bold text-indigo-700 mb-4"></h2>
+            <p id="modal-author-bio" class="text-gray-800 text-lg leading-relaxed mb-6"></p>
+            <button id="close-modal-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                إغلاق
+            </button>
+        </div>
+    </div>
+
+    <script>// سكريبت القائمة المنسدلة للجوال
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        }); 
+        // هنا بيانات المؤلفين
+        const authorsData = [
+            {
+                name: "أحمد السيد",
+                bookType: "الفكر والتربية الدينية",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "باحث ومقدّم محتوى إسلامي معاصر عمل على تبسيط قضايا الفكر والتربية الدينية للشباب.",
+                fullBio: "أحمد بن يوسف السيد باحث ومقدّم محتوى إسلامي معاصر عمل على تبسيط قضايا الفكر والتربية الدينية للشباب. نشأ وتلقى تكوينه في حلقات العلم والدراسات الشرعية، ثم توسع في إنتاج محتوى رقمي تعليمي ومحاضرات مسموعة ومرئية. برز كداعية ومدرّب يوجّه رسالته لشرائح الشباب عبر منصات اليوتيوب والبودكاست. أسلوبه يمزج بين العرض التقليدي واللغة العصرية ليسهل وصول الأفكار. أصدر مقالات ومواد تعليمية ونشرات رقمية واستضاف في دورات تدريبية ومحافل علمية صغيرة. يركّز في كثير من أعماله على تحصين الشباب فكريًا وروحيًا وتقديم مناهج مبسطة في العقيدة والأخلاق. تتسم محاضراته بالطابع العملي والقصصي أحيانًا لإيصال الفكرة بسرعة. تعليقات الجمهور تشير إلى توازن بين العمق والبساطة، مع طلبات لمزيد من التوثيق أحيانًا. أثره واضح في جمهور رقمي متزايد وعلى مراكز صغيرة للتدريب والتعليم التي يتعاون معها. يستمرّ في النشر والنشاط الدعوي والتعليمي، ويعد من الأصوات المؤثرة بين كُتّاب الدعوة الشباب.",
+                // تم إضافة خاصية جديدة هنا لوضع رابط الصورة
+                image: "https://i1.sndcdn.com/avatars-z3f9mpQkDZ1Ic1Qr-oqc8Ow-t240x240.jpg"
+            },
+            {
+                name: "عمرو الشرقاوي",
+                bookType: "علوم القرآن والتفسير",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "باحث وداعية مهتم بعلوم القرآن والتفسير أسلوبه يهدف إلى تبسيط المعاني للطلبة والجمهور العام.",
+                fullBio: "عمرو صبحي الشرقاوي باحث وداعية مهتم بعلوم القرآن والتفسير أسلوبه يهدف إلى تبسيط المعاني للطلبة والجمهور العام. تلقى تعليمه الشرعي في أروقة الأزهر وشارك في مشاريع تفسيرية ومحتوى إلكتروني متخصص. كتب مقالات وشرحًا لآيات بأسلوب تحليلي وتطبيقي يناسب المبتدئين والدارسين على السواء. نشط في إنتاج محتوى صوتي وكتابي مبسّط يسهل حفظه وفهمه، وله حضور في حلقات تحفيظ وورش تفسيرية. يكرّس جزءًا من عمله لتقريب علوم التفسير من المهتمين غير المتخصصين عبر أمثلة عملية وتطبيقات يومية. يتعاون مع منصات تعليمية ويشارك في ندوات عن منهج التفسير وطرقه. يتلقّى إشادات على دقته العلمية أحيانًا وانتقادات تطلب مزيدًا من الاستشهاد بالمصادر في أحيان أخرى. يُعدّ من الأصوات الشابة التي تعمل على نشر الثقافة القرآنية في الوسائط الحديثة.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWyOg50gP7G3TTmkXgZ5rF8UCmXv3a8Lmseh_dUxDeArsSABnkTXSC6Xo7uNCMvBQzFqY&usqp=CAU"
+            },
+            {
+                name: "أحمد آل حمدان",
+                bookType: "روايات",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "كاتب وروائي شاب من السعودية برز في المشهد الأدبي المحلي بعناوين تستقطب الجمهور الشبابي.",
+                fullBio: "أحمد عبد الله آل حمدان كاتب وروائي شاب من السعودية برز في المشهد الأدبي المحلي بعناوين تستقطب الجمهور الشبابي. اتجه إلى الرواية والكتابة الروائية التي تميل غالبًا إلى الرومانسية المعاصرة والسرد الدرامي المشوق. صدرت له أعمال لاقت رواجًا تجارياً واهتمامًا في معارض الكتب المحلية، وهو معروف بحضور قوي على منصات التواصل. أسلوبه يعتمد على لغة قارئة وسرد يجذب متابعي الرواية الخفيفة والمتوسطة، مع عناصر درامية تلامس تجارب الشباب. يشارك في فعاليات توقيع الكتب وينشط في الفعاليات الثقافية داخل المملكة. النقاد ينوّهون بقدرته على مخاطبة الشريحة الشعبية لكنه ليس من الكتاب الذين يركّزون على التجارب الفكرية العميقة؛ الحوار النقدي يدور حول ثراء الأسلوب ومدى العمق الموضوعي. يستمر في النشر وتوسيع قاعدته الجماهيرية، ويُنظر إليه كقوة سوقية أدبية شابة.",
+                image: "https://cdn.abjjad.com/pub/f481bf9f-6f18-4473-82d5-30d87e15d297.png"
+            },
+            {
+                name: "أسامة المسلم",
+                bookType: "الفانتازيا والخيال",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "روائي سعودي مشهور في أدب الفانتازيا والخيال، معروف بسردٍ يمزج التراث بالتصوّر الخيالي المعاصر.",
+                fullBio: "أسامة المسلم روائي سعودي مشهور في أدب الفانتازيا والخيال، معروف بسردٍ يمزج التراث بالتصوّر الخيالي المعاصر. تعلّم الأدب الإنجليزي مما انعكس على حسّه السردي وتوظيفه للعناصر الخيالية بطريقة منظمة. أصدر سلسلة أعمال فانتازية جذبت جمهورًا واسعًا من القرّاء الشباب وحققت له مكانة مرموقة في المشهد الأدبي العربي الحديث. أسلوبه يميل إلى بناء عوالم متكاملة وأسماء شخصيات مبتكرة، مع حبكة درامية تشد القارئ. يكتب بسرعة وينشر بانتظام، وله حضور رقمي قوي عبر منصات النشر الذاتي والكتب الإلكترونية. يتلقى مدحًا من محبي الفانتازيا ونقدًا من بعض النقاد الذين يرغبون في مزيد من الفحوص الأدبية العميقة. أثّر في بروز مشهد الفانتازيا العربي وشجع كتابًا شبابًا على التجربة في هذا المسار. يستمر في إصدار أعمال ويشارك في فعاليات أدبية ومعارض.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsRs2fZbuLO9Yipzju96aW3yix4PfxtTrNVQ&s"
+            },
+            {
+                name: "أحمد خالد مصطفى",
+                bookType: "الرعب والخيال",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "روائي مصري معروف بأعماله في أدب الرعب والخيال التي تجمع بين التشويق واللمسات التراثية.",
+                fullBio: "أحمد خالد مصطفى روائي مصري معروف بأعماله في أدب الرعب والخيال التي تجمع بين التشويق واللمسات التراثية. درس في البداية اختصاصًا علميًا ثم اتجه إلى الكتابة الأدبية ونشر أعماله عبر المنصات الرقمية ثم دار النشر. بنى قاعدة قراء واسعة لقدرته على خلق أجواء مشوقة وإيقاع روائي سريع يشبه الأسلوب السينمائي. تناولت رواياته مواضيع حسّاسة أحيانًا ما أثار جدلاً ونقاشًا بين القرّاء والنقاد. يتميز بالانتقال من النشر الإلكتروني إلى الطباعة الرسمية، ما منح أعماله انتشارًا أوسع. يتفاعل مع جمهوره عبر وسائل التواصل ويشارك في لقاءات أدبية ومهرجانات. النقاد يشيدون أحيانًا ببراعة السرد ويعترضون أحيانًا على الجريء من المواضيع، لكن جمهوره يقدر عنصر التشويق والبراعة القصصية لديه.",
+                image: "https://modo3.com/thumbs/fit630x300/254412/1692865870/%D8%A3%D8%AD%D9%85%D8%AF_%D8%AE%D8%A7%D9%84%D8%AF_%D9%85%D8%B5%D8%B7%D9%81%D9%89_(%D8%B1%D9%88%D8%A7%D8%A6%D9%8A_%D9%85%D8%B5%D8%B1%D9%8A).jpg"
+            },
+            {
+                name: "عمرو عبد الحميد",
+                bookType: "الخيال العلمي والفانتازيا",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "كاتب وروائي مصري جمع بين دراسة الطب وممارسة الأدب، وهو معروف بسلاسل خيالية وعوالم سردية مبتكرة.",
+                fullBio: "عمرو عبد الحميد كاتب وروائي مصري جمع بين دراسة الطب وممارسة الأدب، وهو معروف بسلاسل خيالية وعوالم سردية مبتكرة مثل ثلاثية «أرض زيكولا». مزج الخلفية العلمية مع الحس الإبداعي ليقدّم أعمالًا في الفانتازيا والخيال العلمي محلية الطابع. تميّز ببناء عالم سردي متماسك وقدرة على خلق شخصيات تجذب القارئ الشاب. حققت رواياته مبيعات واهتمامًا في أوساط القراء والمنتديات، وهو يشرف على تواصل دائم مع متابعيه. يوازن بين مسيرته المهنية في الطب والهواية الأدبية بنجاح نسبي، ويُعد من الأصوات الشابة الواعدة في الأدب المصري. يستمر في إصدار أجزاء جديدة لسلاسله ويشارك في فعاليات القراءة والنقاش الثقافي.",
+                image: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/authors/1626114759i/4475150._UX200_CR0,0,200,200_.jpg"
+            },
+            {
+                name: "فريد الأنصاري",
+                bookType: "الدراسات الإسلامية والتربوية",
+                status: "متوفى (2009)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "عالم وباحث مغربي له إسهامات في الدراسات الإسلامية والتربوية، جمع بين البحث الأكاديمي والهمّ التربوي.",
+                fullBio: "فريد الأنصاري (توفي 2009) كان عالمًا وباحثًا مغربيًا له إسهامات في الدراسات الإسلامية والتربوية، جمع بين البحث الأكاديمي والهمّ التربوي. درس وتدرّج في الحقول العلمية الإسلامية، ونال شهادات عليا ثم عمل أستاذًا في أصول الفقه ومقاصد الشريعة. اهتمّ بالمقاربة التربوية للنص الديني وحاول ربط المنهج الشرعي بالنتائج السلوكية والتربوية. نشر مقالات ودراسات تناولت التجديد والتأصيل المنهجي، وشارك في ندوات داخل المغرب وخارجه. عرف عنه عمق البحث ودقته في قضايا الفقه والأصول وميل واضح للتجديد المؤسس. ترك أثرًا في طلابه ومنهجه التعليمي الذي استمرّ في مراجع جامعية ومقتطفات علمية. تُذكر أعماله ضمن مراجع دراسية ومحاضرات تربوية حتى بعد وفاته.",
+                image: "https://mktbtypdf.com/wp-content/uploads/2022/06/%D9%81%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A3%D9%86%D8%B5%D8%A7%D8%B1%D9%8A.jpg" // لا يوجد صورة، سيتم استخدام الأحرف الأولى
+            },
+            {
+                name: "سيد قطب",
+                bookType: "الفكر الإسلامي الحديث",
+                status: "متوفى (1966)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "مفكر وأديب مصري ترك أثرًا كبيرًا في الفكر الإسلامي الحديث عبر كتاباته الأدبية والفكرية والسياسية.",
+                fullBio: "سيد قطب مفكر وأديب مصري (1906–1966) ترك أثرًا كبيرًا في الفكر الإسلامي الحديث عبر كتاباته الأدبية والفكرية والسياسية. بدأ حياته أديبًا وصحفيًا قبل أن يتجه إلى الفكر الإسلامي والانضمام إلى جماعة دعوية؛ ثم تطورت كتاباته لتشمل تفسيرًا اجتماعيًا وسياسيًا للدين. من أشهر أعماله «في ظلال القرآن» و«معالم في الطريق»، وهما أعمال جمعت بين التفسير الأدبي والتحليل الاجتماعي والسياسي. عُرف بأسلوبه القوي والبلاغي وصراحته في نقد الواقع، مما جعله شخصية مؤثرة ومثيرة للجدل في آنٍ معًا. أثرت أفكاره في حركات والتيارات الإسلامية في القرن العشرين، وفتحت نقاشات واسعة حول علاقة الدين بالسياسة. تعرض للسجن والمحاكمة وانتهى به المطاف إلى الإعدام، مما أضفى على سيرته بعدًا دراميًا في الذاكرة السياسية. تبقى كتاباته مرجعًا دراسيًا ونقاشيًا في الدراسات الإسلامية والسياسية.",
+                image: "https://upload.wikimedia.org/wikipedia/ar/d/d1/%D8%B3%D9%8A%D8%AF_%D9%82%D8%B7%D8%A8.jpg"
+            },
+            {
+                name: "عائض القرني",
+                bookType: "الوعظ والتنمية الذاتية",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "داعية وكاتب سعودي معاصر اشتهر بكتاب «لا تحزن» الذي وصل إلى جمهور واسع عالميًا.",
+                fullBio: "عائض بن عبدالله القرني داعية وكاتب سعودي معاصر اشتهر بكتاب «لا تحزن» الذي وصل إلى جمهور واسع عالميًا، وُلد عام 1959 وتلقى تعليمه الشرعي في جامعة الإمام. ارتبط اسمه بالدعوة الوعظية والمحاضرات النفسية الدينية التي تستهدف الجمهور العام والشباب على حد سواء. يجمع في خطابه بين الروحانية واللغة البسيطة والقصص التربوية التي تسهّل استيعاب الرسائل الأخلاقية. أصدر مؤلفات في التفسير والسيرة والوعظ، ووسّع نشاطه ليشمل الإعلام الرقمي والمحاضرات المسجلة. تواجه بعض أعماله جدلاً سياسياً أو نقديًا على خلفية مواقف متقلبة لكنه يبقى مؤثرًا على صعيد التنمية الروحية الجماهيرية. كتاباته تُستخدم كمرجع شعبي في التنمية الذاتية الروحية.",
+                image: "https://www.aljazeera.net/wp-content/uploads/2016/03/d416aa81-74dc-4c25-ae0e-27c39477533e.jpeg?resize=686%2C513&quality=80"
+            },
+            {
+                name: "ابن كثير",
+                bookType: "التفسير والتاريخ",
+                status: "متوفى (1373)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "محدث ومفسر وفقيه كلاسيكي اشتهر بتفسير «تفسير ابن كثير» ومؤلفات تاريخية مثل «البداية والنهاية».",
+                fullBio: "إسماعيل بن عمر بن كثير محدث ومفسر وفقيه كلاسيكي اشتهر بتفسير «تفسير ابن كثير» ومؤلفات تاريخية مثل «البداية والنهاية». اعتمد منهجه التفسيري على الأحاديث وأقوال السلف مع ميل إلى الجمع بين الرواية والشرح والتحقيق، مما جعله مرجعًا في مدارس التفسير التقليدية. درس وتلقى العلم في المشرق الإسلامي ودرّس وكتب مؤلفات في الحديث والتفسير والسيرة والتاريخ. أعماله تُستخدم في المنهج التعليمي التقليدي وتُطبع وتُحقق إلى اليوم في مراكز التراث الإسلامي. يمتاز بأسلوب ترتيبي دقيق واهتمام بجمع الأدلة النقلية، وتأثيره بقي واضحًا في مدارس التفسير لقرون.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/%D8%A7%D8%A8%D9%86_%D9%83%D8%AB%D9%8A%D8%B1.png/640px-%D8%A7%D8%A8%D9%86_%D9%83%D8%AB%D9%8A%D8%B1.png"
+            },
+            {
+                name: "الطبري",
+                bookType: "التاريخ والتفسير",
+                status: "متوفى (923)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "مؤرخ ومفسر وفقيه بارز، أشهر مؤلفاته تفسير «جامع البيان في تأويل آي القرآن» وموسوعة «تاريخ الرسل والملوك».",
+                fullBio: "أبو جعفر محمد بن جرير الطبري مؤرخ ومفسر وفقيه بارز، أشهر مؤلفاته تفسير «جامع البيان في تأويل آي القرآن» وموسوعة «تاريخ الرسل والملوك». قدّم منهجًا جامعًا يجمع بين الرواية والتحقيق التاريخي، واستطاع أن يترك مؤلفات ضخمة أصبحت مراجع أساسية في التفسير والتاريخ الإسلامي. أسلوبه منهجي ودقيق، وتسمح أعماله للباحث بمعرفة طبقات الرواية ومصادرها. تنوّع علمه بين التفسير والتاريخ والفقه، ولَهُ تأثيرٌ طويل الأمد على الدراسات الإسلامية والبحث التاريخي.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/7/72/%D8%A7%D9%84%D8%B7%D8%A8%D8%B1%D9%8A.png"
+            },
+            {
+                name: "جهاد الترباني",
+                bookType: "الشعر والتاريخ الوطني",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "كاتب وشاعر وباحث فلسطيني معاصر اشتهر بأعمال شعرية ووطنية ونصوص تاريخية أقلّ تداولًا.",
+                fullBio: "جهاد الترباني كاتب وشاعر وباحث فلسطيني معاصر اشتهر بأعمال شعرية ووطنية ونصوص تاريخية أقلّ تداولًا لكن لها وقع في الوسط الثقافي. اهتم بالقضايا الوطنية والدعوة الثقافية، ونشر دواوين شعرية وكتابات تتناول التاريخ والهوية. أسلوبه يجمع الحس الوطني مع البُعد التاريخي والدعوي، وشارك في فعاليات ثقافية وقراءات شعرية. بعض قصائله لحّنها فنانون أو استخدمت في مناسبات، وهو نشاطٌ يجعل صوته حاضرًا في دوائر محددة من الجمهور الثقافي.",
+                image: "https://pbs.twimg.com/profile_images/1593610858642477058/Nvn-RG36_200x200.jpg"
+            },
+            {
+                name: "ابن الأثير",
+                bookType: "التاريخ الإسلامي",
+                status: "متوفى (1233)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "المؤرخ الجزري المعروف بمؤلفاته التاريخية مثل «الكامل في التاريخ» و«النهاية في التاريخ» كان جامعًا للمادة التاريخية.",
+                fullBio: "عزّ الدين ابن الأثير المؤرخ الجزري المعروف بمؤلفاته التاريخية مثل «الكامل في التاريخ» و«النهاية في التاريخ» كان جامعًا للمادة التاريخية ومقارِنًا للمصادر. وُلد في الموصل وتلقى علومه فيها، وصنّف تراجم وتراكيب تاريخية متسلسلة جعلت كتبه مراجع لا غنى عنها لدارسي التاريخ الإسلامي الكلاسيكي. اعتمد على منهج جمع الأخبار ومقارنتها وتنقيحها، مما منح مؤلفاته قيمة بحثية عالية. تُدرّس أعماله وتُنشر في تحقيقات حديثة تسهّل الاطلاع عليها.",
+                image: "https://www.okaz.com.sa/uploads/images/2020/10/09/1645302.jpg"
+            },
+            {
+                name: "الذهبي",
+                bookType: "التراجم والسير",
+                status: "متوفى (1348)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "إمام في التراجم والحديث والتاريخ، عُرف بدقته النقدية وموسوعته في السير وتراجم الرجال مثل «سير أعلام النبلاء».",
+                fullBio: "شمس الدين الذهبي إمام في التراجم والحديث والتاريخ، عُرف بدقته النقدية وموسوعته في السير وتراجم الرجال مثل «سير أعلام النبلاء». جمع مادّة ضخمة عن العلماء والفقهاء ونقد الرجال بطريقة منهجية، وما زالت أعماله مرجعًا في دراسات الحديث والسيرة. اتّصف بالصرامة العلمية والالتزام بالدقة في نقل أخبار العلماء والرجال، وله مساهمات باقية في تراث البحث الحديثي.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/b/b5/%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A.jpg"
+            },
+            {
+                name: "ابن خلدون",
+                bookType: "الفلسفة الاجتماعية والتاريخ",
+                status: "متوفى (1406)",
+                statusClass: "bg-red-200 text-red-800",
+                shortBio: "مفكر ومؤرخ وفيلسوف اجتماعي من القرن الرابع عشر، اشتهر بكتابه «المقدمة».",
+                fullBio: "ابن خلدون مفكر ومؤرخ وفيلسوف اجتماعي من القرن الرابع عشر، اشتهر بكتابه «المقدمة» الذي وضع أسس تحليلية للعمران البشري وصعود وانحلال الدول. جمع بين الخبرة الإدارية والبحث الأكاديمي وعرض نظريات اجتماعية واقتصادية وسياسية في إطار تأريخي منهجي. تُدرّس مقدمته في مناهج علم الاجتماع والتاريخ وتُرجمت إلى لغات عدة، ويُعتَبَر مؤسسًا لمنهجية حديثة في فهم تطورات الأمم والحضارات.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYS-eCN_s24esOmOTQQUbHl8RVR08TwHwTxg&s"
+            },
+            {
+                name: "راغب السرجاني",
+                bookType: "التاريخ الإسلامي",
+                status: "حي",
+                statusClass: "bg-green-200 text-green-800",
+                shortBio: "طبيب وباحث ومؤرخ شعبي معاصر يدير منصات معرفية تهدف إلى تبسيط السيرة والتاريخ الإسلامي.",
+                fullBio: "راغب السرجاني طبيب وباحث ومؤرخ شعبي معاصر يدير منصات معرفية تهدف إلى تبسيط السيرة والتاريخ الإسلامي للجمهور العام. يجمع بين العمل الطبي والبحث التاريخي والإنتاج المعرفي الرقمي، وله مؤلفات ومقالات ودورات تعليمية في التاريخ والسيرة. يمتاز بأسلوب سردي مبسّط يروق للشباب ويشجّع الاهتمام بالتراث الإسلامي بطريقة مرنة وحديثة. يشارك في المحاضرات ويملك محتوى مرئيًا وصوتيًا واسع الانتشار، وتُستخدم كتبه كمراجع شعبية لتقديم أحداث التاريخ الإسلامي بشكل جذاب.",
+                image: "https://foulabook.com/storage/author/28416.2018-10-06.1538823471.png"
+            }
+        ];
+
+        // الحصول على الجدول
+        const tableBody = document.getElementById('authors-table-body');
+        const modal = document.getElementById('more-details-modal');
+        const modalAuthorName = document.getElementById('modal-author-name');
+        const modalAuthorBio = document.getElementById('modal-author-bio');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // دالة لإنشاء صف في الجدول
+        function createTableRow(author) {
+            const row = document.createElement('tr');
+            row.className = "hover:bg-gray-50 transition-colors duration-200";
+            
+            // تحديد مصدر الصورة: إذا كان هناك رابط صورة، نستخدمه. وإلا، نستخدم الأحرف الأولى.
+            const imageUrl = author.image ? author.image : `https://placehold.co/45x45/EBF4FF/2B6CB0?text=${author.name.charAt(0)}`;
+            const imageAlt = author.image ? `صورة الكاتب ${author.name}` : `الحرف الأول من اسم الكاتب ${author.name}`;
+
+            row.innerHTML = `
+                <td class="py-4 px-6 whitespace-nowrap">
+                    <div class="flex items-center">
+                        <!-- تم تعديل كود الصورة هنا -->
+                        <div class="w-12 h-12 flex-shrink-0">
+                            <img src="${imageUrl}" alt="${imageAlt}" class="w-full h-full rounded-full border-2 border-indigo-500 object-cover">
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-lg font-bold text-gray-900">${author.name}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="py-4 px-6 whitespace-nowrap text-gray-700">${author.bookType}</td>
+                <td class="py-4 px-6 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${author.statusClass}">
+                        ${author.status}
+                    </span>
+                </td>
+                <td class="py-4 px-6 max-w-xs text-gray-500 truncate">${author.shortBio}</td>
+                <td class="py-4 px-6 whitespace-nowrap text-center">
+                    <button data-author-name="${author.name}" class="show-more-btn bg-indigo-500 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-110 button-hover shadow-md">
+                        المزيد
+                    </button>
+                </td>
+            `;
+            return row;
+        }
+
+        // إضافة كل المؤلفين للجدول
+        authorsData.forEach(author => {
+            tableBody.appendChild(createTableRow(author));
+        });
+
+        // التعامل مع فتح النافذة المنبثقة
+        tableBody.addEventListener('click', (event) => {
+            if (event.target.classList.contains('show-more-btn')) {
+                const authorName = event.target.getAttribute('data-author-name');
+                const author = authorsData.find(a => a.name === authorName);
+                if (author) {
+                    modalAuthorName.textContent = author.name;
+                    modalAuthorBio.textContent = author.fullBio;
+                    modal.classList.remove('hidden');
+                }
+            }
+        });
+
+        // التعامل مع إغلاق النافذة المنبثقة
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        // إغلاق النافذة بالضغط خارجها
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

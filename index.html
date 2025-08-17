@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قبو الكتب | أكبر مكتبة إلكترونية عربية</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa; /* لون خلفية فاتح */
+        }
+        .bg-video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -3;
+        }
+        #bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(13, 17, 23, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: -2;
+        }
+        .navbar-custom {
+            background-color: rgba(13, 17, 23, 0.7) !important;
+            backdrop-filter: blur(5px);
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+        }
+        .navbar-brand {
+            color: #ffc107 !important;
+            font-weight: 700;
+        }
+        .nav-link {
+            color: #fff !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #ffc107;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+        .btn-custom {
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #212529;
+            font-weight: bold;
+            padding: 0.75rem 2.5rem;
+            border-radius: 50px;
+            transition: transform 0.3s ease;
+        }
+        .btn-custom:hover {
+            background-color: #ffcd39;
+            border-color: #ffcd39;
+            transform: scale(1.1);
+        }
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #343a40;
+            border-bottom: 4px solid #ffc107;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        .card-custom {
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .card-img-top {
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-body a {
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: bold;
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .card-body a:hover {
+            background-color: #ffcd39;
+        }
+        .about-section {
+            background-color: #343a40;
+            color: #fff;
+        }
+        .contact-section .card {
+            border-radius: 1.5rem;
+        }
+        .contact-info li {
+            list-style: none;
+        }
+        .contact-info a {
+            color: inherit;
+        }
+        .contact-icon {
+            color: #ffc107;
+            font-size: 1.5rem;
+        }
+        .form-control {
+            border-radius: 0.5rem;
+        }
+        .footer-custom {
+            background-color: #212529;
+            color: #adb5bd;
+        }
+        .footer-social-links a {
+            color: #adb5bd;
+            transition: color 0.3s ease;
+        }
+        .footer-social-links a:hover {
+            color: #ffc107;
+        }
+        
+        /* Dark Mode for MDBootstrap */
+        .card-custom, .contact-section .card {
+            background-color: #424242;
+            color: #fff;
+        }
+        .section-heading, .card-body h3 {
+            color: #fff;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ffc107, #ffcd39);
+            z-index: 1001;
+            transform-origin: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-indicator" id="scroll-indicator"></div>
+
+    <div class="bg-video-container">
+        <video autoplay muted loop id="bg-video">
+            <source src="https://v1.pinimg.com/videos/mc/720p/de/81/3c/de813cd5121ad53773c6aab79ee84ac9.mp4" type="video/mp4">
+            متصفحك لا يدعم عرض الفيديو.
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top p-4 navbar-custom">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-book-open me-2"></i>
+                <span>قبو الكتب</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">الصفحة الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="moallifin.html">المؤلفون</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./dar.html">دور النشر</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact-us">اتصل بنا</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-white animate__animated animate__fadeIn">
+        <h1 class="hero-title animate__animated animate__zoomIn">قبو الكتب</h1>
+        <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+            أكبر مكتبة إلكترونية عربية، بوابتك إلى عوالم المعرفة المتنوعة.
+        </p>
+        <a href="#categories" class="btn btn-custom animate__animated animate__bounceIn animate__delay-2s">
+            اكتشف مجموعتنا
+        </a>
+    </header>
+
+    <section id="categories" class="py-5 bg-light animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading">التصنيفات</h2>
+            </div>
+            
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                
+                <div class="col">
+                    <div class="card card-custom h-100 animate__animated animate__fadeInUp">
+                        <img src="https://lisaninstitute.com/wp-content/uploads/2022/12/%D8%AA%D8%B7%D9%88%D8%B1-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-9-768x521-1.jpg" class="card-img-top" alt="كتب الأدب">
+                        <div class="card-body text-center">
+                            <h3 class="card-title h5">كتب الأدب</h3>
+                            <p class="card-text text-muted">
+                                رحلة بين الروايات والشعر والمسرحيات التي خلدت القيم الإنسانية.
+                            </p>
+                            <a href="./adab/adab_M.html" class="btn">
+                                استكشف <i class="fa-solid fa-arrow-left me-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card card-custom h-100 animate__animated animate__fadeInUp">
+                        <img src="https://www.aljazeera.net/wp-content/uploads/2020/01/1f50f1f4-2ff4-4823-a776-6fbba26be6c6.jpeg?resize=770%2C513&quality=80" class="card-img-top" alt="كتب علمية">
+                        <div class="card-body text-center">
+                            <h3 class="card-title h5">الكتب العلمية</h3>
+                            <p class="card-text text-muted">
+                                استكشف عوالم الفيزياء والفلك والرياضيات، وإسهامات العلماء.
+                            </p>
+                            <a href="./alum/alum_M.html" class="btn">
+                                استكشف <i class="fa-solid fa-arrow-left me-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card card-custom h-100 animate__animated animate__fadeInUp">
+                        <img src="https://modo3.com/thumbs/fit630x300/78803/1639486873/%D8%A3%D9%87%D9%85_%D8%A7%D9%84%D9%83%D8%AA%D8%A8_%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9.jpg" class="card-img-top" alt="كتب دينية">
+                        <div class="card-body text-center">
+                            <h3 class="card-title h5">الكتب الدينية</h3>
+                            <p class="card-text text-muted">
+                                مصادر أصيلة للعلوم الشرعية والتفسير والفقه.
+                            </p>
+                            <a href="./din/din_M.html" class="btn">
+                                استكشف <i class="fa-solid fa-arrow-left me-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card card-custom h-100 animate__animated animate__fadeInUp">
+                        <img src="https://gazanews.ps/wp-content/uploads/2024/01/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A-%D8%AA%D8%B1%D8%A7%D8%AB-3-1687214365.png" class="card-img-top" alt="كتب التاريخ">
+                        <div class="card-body text-center">
+                            <h3 class="card-title h5">كتب التاريخ</h3>
+                            <p class="card-text text-muted">
+                                سافر عبر الزمن لتتعرف على أحداث الأمم والحضارات.
+                            </p>
+                            <a href="./tarih/tarih_M.html" class="btn">
+                                استكشف <i class="fa-solid fa-arrow-left me-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 about-section text-center animate__animated animate__fadeInUp">
+        <div class="container">
+            <h2 class="section-heading text-warning">من نحن</h2>
+            <p class="lead" style="max-width: 900px; margin: auto;">
+                في قبو الكتب، نؤمن بقوة المعرفة وأهمية القراءة. نسعى لتوفير منصة سهلة ومجانية
+                تتيح لعشاق الكتب الوصول إلى كنوز الأدب والعلم والدين والتاريخ، بشكل مجاني تام وتسهل الوصول إلى الكتب الصوتية والنسخ الإلكترونية من الكتب وقريباً شراء الكتب بأرخص الأسعار لأن العلم ليس محتكراً لبعض الفئات دون الأخرى بل العلم لمن طلبه ونحن بذلنا جهودنا ولاكننا مقصرين وبعون الله وفضله سنستمر في إجراء التعديلات والاضافات مما يثري العقول
+                ويساهم في بناء مجتمع قارئ والحمد لله رب العالمين.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact-us" class="py-5 bg-light animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading">اتصل بنا</h2>
+            </div>
+            
+            <div class="row g-4 align-items-center justify-content-center">
+                
+                <div class="col-lg-6">
+                    <div class="card p-4 text-center text-lg-end">
+                        <div class="card-body">
+                            <p class="lead mb-4">
+                                لأي استفسار، لا تتردد في التواصل معنا عبر الطرق التالية:
+                            </p>
+                            <ul class="list-unstyled contact-info">
+                                <li class="d-flex align-items-center justify-content-center justify-content-lg-end mb-3">
+                                    <span class="ms-3 h5 fw-bold">05377906230</span>
+                                    <i class="fa-solid fa-phone contact-icon"></i>
+                                </li>
+                                <li class="d-flex align-items-center justify-content-center justify-content-lg-end mb-3">
+                                    <span class="ms-3 h5 fw-bold">bes10hir@gmail.com</span>
+                                    <i class="fa-solid fa-envelope contact-icon"></i>
+                                </li>
+                                <li class="d-flex align-items-center justify-content-center justify-content-lg-end mb-3">
+                                    <a href="https://www.instagram.com/ollx.b27" target="_blank" class="text-decoration-none">
+                                        <span class="ms-3 h5 fw-bold">ollx.b27</span>
+                                    </a>
+                                    <i class="fab fa-instagram contact-icon"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card p-4">
+                        <div class="card-body">
+                            <form action="#" method="POST">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label float-end">الاسم الكامل</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label float-end">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label float-end">الرسالة</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                                </div>
+                                <div class="d-grid gap-2 col-md-6 mx-auto mt-4">
+                                    <button type="submit" class="btn btn-custom">
+                                        إرسال الرسالة
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-custom py-4">
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2025 قبو الكتب. جميع الحقوق محفوظة.</p>
+            <div class="footer-social-links">
+                <a href="#" class="mx-2">
+                    <i class="fab fa-facebook-f fa-lg"></i>
+                </a>
+                <a href="#" class="mx-2">
+                    <i class="fab fa-twitter fa-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/ollx.b27" target="_blank" class="mx-2">
+                    <i class="fab fa-instagram fa-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.js"></script>
+    
+    <script>
+        // سكريبت أنيميشن السكرول
+        const sections = document.querySelectorAll('section');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__fadeInUp');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        sections.forEach(sec => {
+            sec.classList.add('animate__animated');
+            observer.observe(sec);
+        });
+
+        // سكريبت الشريط اللي بيتحرك فوق
+        window.onscroll = function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-indicator").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>

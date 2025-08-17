@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قبو الكتب | الكتب</title>
+    
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Animate On Scroll Library (AOS) for smooth animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Font for a clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply a dark, warm background and a modern font to the body */
+        body {
+            background-color: #0d1117; /* GitHub Dark Theme */
+            color: #c9d1d9; /* Light gray for text */
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Adjust card image for better fit */
+        .card-img-top {
+            object-fit: cover;
+            height: 300px; /* Consistent height for all images */
+            width: 100%;
+        }
+
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161b22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar with a subtle glass effect and rounded corners -->
+<nav class="sticky top-0 z-50 p-4 bg-gray-900 bg-opacity-70 backdrop-blur-sm shadow-xl rounded-b-xl text-gray-200">
+    <div class="container mx-auto flex justify-between items-center">
+        <!-- Site Logo -->
+        <a href="#" class="text-3xl font-bold text-amber-400 flex items-center gap-2 transition-transform duration-300 hover:scale-105">
+            <i class="fa-solid fa-book-open"></i>
+            <span class="text-xl">قبو الكتب</span>
+        </a>
+        
+        <!-- Main Navigation Links for desktop -->
+        <div class="hidden md:flex space-x-6 space-x-reverse text-lg font-medium">
+            <a href="#books" class="text-white hover:text-amber-400 transition duration-300 ease-in-out hover:-translate-y-0.5">الكتب</a>
+            <a href="#" class="text-white hover:text-amber-400 transition duration-300 ease-in-out hover:-translate-y-0.5">المؤلفون</a>
+            <a href="#" class="text-white hover:text-amber-400 transition duration-300 ease-in-out hover:-translate-y-0.5">دور النشر</a>
+            <a href="#" class="text-white hover:text-amber-400 transition duration-300 ease-in-out hover:-translate-y-0.5">من نحن</a>
+            <a href="#" class="text-white hover:text-amber-400 transition duration-300 ease-in-out hover:-translate-y-0.5">اتصل بنا</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+            <button id="menu-button" class="text-white focus:outline-none focus:text-amber-400 transition-colors">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-800 bg-opacity-80 rounded-xl">
+        <ul class="flex flex-col items-start p-4 space-y-2">
+            <li><a href="#books" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition-colors">الكتب</a></li>
+            <li><a href="#" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition-colors">المؤلفون</a></li>
+            <li><a href="#" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition-colors">دور النشر</a></li>
+            <li><a href="#" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition-colors">من نحن</a></li>
+            <li><a href="#" class="block w-full px-4 py-2 text-white hover:bg-gray-700 rounded-lg transition-colors">اتصل بنا</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container mx-auto px-4 py-8" id="books">
+    <h2 class="text-center text-4xl font-bold mb-8 relative">
+        <span class="bg-gradient-to-r from-amber-500 to-yellow-300 text-transparent bg-clip-text">أدب وروايات</span>
+        <span class="absolute -bottom-2 right-1/2 translate-x-1/2 w-24 h-1 bg-amber-500 rounded-full"></span>
+    </h2>
+    
+    <!-- Grid for book cards with responsive columns -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    
+        <!-- Card 1 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up">
+            <img src="https://m.media-amazon.com/images/I/41KCxxwkPDL._UF1000,1000_QL80_.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب خوف" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">خوف</h5>
+                <p class="text-lg text-gray-400 mb-4">أسامة المسلم</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/AnX8nmtYAtA" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d8%ae%d9%88%d9%81-%d8%a7%d9%84%d8%ac%d8%b2%d8%a1-%d8%a7%d9%84%d8%a3%d9%88%d9%84-pdf/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://ketabpedia.com/wp-content/uploads/2025/04/%D8%AA%D8%AD%D9%85%D9%8A%D9%84-%D9%83%D8%AA%D8%A7%D8%A8-%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A3%D8%A8%D8%A7%D8%A8%D9%8A%D9%84-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A2%D9%84-%D8%AD%D9%85%D8%AF%D8%A7%D9%86.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب أبابيل" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">أبابيل</h5>
+                <p class="text-lg text-gray-400 mb-4">أحمد بن حمدان</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/e2YFPJuQ0lw" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d8%a3%d8%a8%d8%a7%d8%a8%d9%8a%d9%84-pdf-%d8%a3%d8%ad%d9%85%d8%af-%d8%a2%d9%84-%d8%ad%d9%85%d8%af%d8%a7%d9%86/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8L_Yhmk1wWwox9DHVv8Kq09cMKuljK0hkpA&s" class="card-img-top rounded-t-xl" alt="غلاف كتاب ليالي تركستان" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">ليالي تركستان</h5>
+                <p class="text-lg text-gray-400 mb-4">نجيب الكيلاني</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/LdLklxV2GF0" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://foulabook.com/ar/read/%D9%84%D9%8A%D8%A7%D9%84%D9%8A-%D8%AA%D8%B1%D9%83%D8%B3%D8%AA%D8%A7%D9%86-pdf" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+            <!-- Corrected image URL with a placeholder for the local path -->
+            <img src="https://placehold.co/400x300/17212b/c9d1d9?text=أنا+وأنت+مش+شبه+بعض" class="card-img-top rounded-t-xl" alt="غلاف كتاب انا وانت مش شبه بعض" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">انا و انت مش شبه بعض</h5>
+                <p class="text-lg text-gray-400 mb-4">جيمي ونور</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="#" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="#" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+        
+        <!-- Card 5 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up">
+            <img src="https://m.media-amazon.com/images/I/61Th8ptskOL.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب رجال حول الرسول" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">رجال حول الرسول</h5>
+                <p class="text-lg text-gray-400 mb-4">خالد محمد خالد</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtube.com/playlist?list=PLIILRxa5toyIWNVX40KAi80KG2ctw64gj" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://foulabook.com/ar/read/%D8%B1%D8%AC%D8%A7%D9%84-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%84-pdf" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1418888619i/23935182.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب انتخريستوس" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">انتخريستوس</h5>
+                <p class="text-lg text-gray-400 mb-4">أحمد خالد مصطفى</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/QTa_BOB3AAE" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d8%a3%d9%86%d8%aa%d9%8a%d8%ae%d8%b1%d9%8a%d8%b3%d8%aa%d9%88%d8%b3-pdf/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+        
+        <!-- Card 7 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://upload.wikimedia.org/wikipedia/ar/9/97/%D9%83%D8%AA%D8%A7%D8%A8_%D9%88%D8%AD%D9%8A_%D8%A7%D9%84%D9%82%D9%84%D9%85.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب وحي القلم" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">وحي القلم</h5>
+                <p class="text-lg text-gray-400 mb-4">مصطفى صادق الرافعي</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/AHvPTduDpUk" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://foulabook.com/ar/read/%D9%88%D8%AD%D9%8A-%D8%A7%D9%84%D9%82%D9%84%D9%85-%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF-%D8%A7%D9%84%D8%A7%D9%88%D9%84-pdf" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+        
+        <!-- Card 8 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDUODUq8oG1hzVa8dKYJR1X1xaoStZQcTFQ&s" class="card-img-top rounded-t-xl" alt="غلاف كتاب قصة الإيمان" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">قصة الإيمان</h5>
+                <p class="text-lg text-gray-400 mb-4">نديم الجسر</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtube.com/playlist?list=PLJQcMSN73cjg4MjQhcJZrq9FIRxowo5Mq" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.alarabimag.com/read/14162-%D9%82%D8%B5%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D8%A7%D9%86-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%84%D9%85.html" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up">
+            <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1451412936i/28383612.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب دموع على سفوح المجد" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">دموع على سفوح المجد</h5>
+                <p class="text-lg text-gray-400 mb-4">نجيب الكيلاني</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtube.com/playlist?list=PLPtOcrylheEUWMZH1qQcwA98bsHrARpHj" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://foulabook.com/ar/read/%D8%AF%D9%85%D9%88%D8%B9-%D8%B9%D9%84%D9%89-%D8%B3%D9%81%D9%88%D8%AD-%D8%A7%D9%84%D9%85%D8%AC%D8%AF-pdf" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1515266369i/37842353.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب قواعد جارتين" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">قواعد جارتين</h5>
+                <p class="text-lg text-gray-400 mb-4">عمرو عبد الحميد</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/iC9dOk_m42M" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%ac%d8%a7%d8%b1%d8%aa%d9%8a%d9%86-pdf/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe_JBBF_GqyC7iOd9ifpnZ2WKX3_enRVwnVQ&s" class="card-img-top rounded-t-xl" alt="غلاف كتاب أرض زيكولا" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">أرض زيكولا</h5>
+                <p class="text-lg text-gray-400 mb-4">عمرو عبد الحميد</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/1Q0u2STLFE4" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d8%a3%d8%b1%d8%b6-%d8%b2%d9%8a%d9%83%d9%88%d9%84%d8%a7-pdf/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+        
+        <!-- Card 12 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://www.noor-book.com/publice/covers_cache_webp/2/5/2/a/8bc56eb53a52acc638fa2e85bbba744c.jpg.webp" class="card-img-top rounded-t-xl" alt="غلاف كتاب حالات نادره" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">حالات نادره</h5>
+                <p class="text-lg text-gray-400 mb-4">عبد الوهاب السيد الرافعي</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/89ZwhAeNVWc" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d8%b3%d9%84%d8%b3%d9%84%d8%a9-%d8%ad%d8%a7%d9%84%d8%a7%d8%aa-%d9%86%d8%a7%d8%af%d8%b1%d8%a9-pdf-%d9%83%d8%a7%d9%85%d9%84%d8%a9/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up">
+            <img src="https://m.media-amazon.com/images/I/71RMQU7yMeL._UF1000,1000_QL80_.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب بساتين عربستان" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">بساتين عربستان</h5>
+                <p class="text-lg text-gray-400 mb-4">اسامه المسلم</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/G8u7pUdsCbo" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86-%D8%B9%D8%B1%D8%A8%D8%B3%D8%AA%D8%A7%D9%86-%D8%AC1-pdf/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://ketabpedia.com/wp-content/uploads/2019/01/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D9%81%D9%8A-%D9%82%D9%84%D8%A8%D9%8A-%D8%A3%D9%86%D8%AB%D9%89-%D8%B9%D8%A8%D8%B1%D9%8A%D8%A9.jpg" class="card-img-top rounded-t-xl" alt="غلاف كتاب في قلبي انثى عبرية" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">في قلبي انثى عبرية</h5>
+                <p class="text-lg text-gray-400 mb-4">خوله حمدي</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/d5DepdDw0CM" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://www.kutub-pdf-ar.com/read/%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D9%81%D9%8A-%D9%82%D9%84%D8%A8%D9%8A-%D8%A3%D9%86%D8%AB%D9%89-%D8%B9%D8%A8%D8%B1%D9%8A%D8%A9-%D9%83%D8%A7%D9%85%D9%84%D8%A9-pdf/" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="col card-book bg-gray-800 rounded-xl shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUEt9YuRoho3Z05060zBfvsKukrItx-TUjL_vIdwJqDQauRUPSg5qKFs-nT_r7bb4rh54&usqp=CAU" class="card-img-top rounded-t-xl" alt="غلاف كتاب ايكدولي" />
+            <div class="p-6">
+                <h5 class="text-2xl font-bold text-white mb-1">ايكدولي</h5>
+                <p class="text-lg text-gray-400 mb-4">حنان لاشين</p>
+                <div class="h-px bg-gray-700 my-4"></div>
+                <div class="flex justify-around items-center mb-4">
+                    <a href="#" class="p-3 bg-amber-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="شراء">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://youtu.be/g1hcYRDOhKc" target="_blank" class="p-3 bg-green-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="استماع">
+                        <i class="fas fa-headphones"></i>
+                    </a>
+                    <a href="https://docs.google.com/viewerng/viewer?hl=ar&t=57&url=https://www.alarabimag.com/books/34874.pdf" target="_blank" class="p-3 bg-blue-500 text-gray-900 rounded-full shadow-lg transition-all duration-300 hover:scale-110" title="قراءة">
+                        <i class="fas fa-book-open"></i>
+                    </a>
+                </div>
+                <a href="#" class="block text-center px-4 py-3 bg-gray-700 text-white rounded-lg shadow-md transition-all duration-300 hover:bg-amber-500 hover:text-gray-900">المزيد</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Simple Footer -->
+<footer class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-t-xl p-6 text-center text-gray-400 mt-12">
+    <p>&copy; 2025 قبو الكتب. جميع الحقوق محفوظة.</p>
+</footer>
+
+<!-- JavaScript to handle mobile menu toggle -->
+<script>
+    document.getElementById('menu-button').addEventListener('click', function() {
+        var mobileMenu = document.getElementById('mobile-menu');
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+<!-- Initialize Animate On Scroll (AOS) -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+</body>
+</html>
